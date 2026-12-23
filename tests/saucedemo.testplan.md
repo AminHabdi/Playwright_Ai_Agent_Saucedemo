@@ -8,8 +8,6 @@ Functional test plan for SauceDemo (Swag Labs), covering authentication, catalog
 
 ### 1. Authentication
 
-**Seed:** `tests/seed.spec.ts`
-
 #### 1.1. Standard user can sign in
 
 **File:** `tests/saucedemo/authentication.spec.ts`
@@ -49,8 +47,6 @@ Functional test plan for SauceDemo (Swag Labs), covering authentication, catalog
     - expect: A visible error states that the user has been locked out.
 
 ### 2. Catalog and cart
-
-**Seed:** `tests/seed.spec.ts`
 
 #### 2.1. Catalog sorting orders all products correctly
 
@@ -97,8 +93,6 @@ Functional test plan for SauceDemo (Swag Labs), covering authentication, catalog
     - expect: The inventory page is displayed and the remaining cart item is preserved.
 
 ### 3. Checkout
-
-**Seed:** `tests/seed.spec.ts`
 
 #### 3.1. Checkout validates required customer fields
 
@@ -151,8 +145,6 @@ Functional test plan for SauceDemo (Swag Labs), covering authentication, catalog
     - expect: The user returns to the Products inventory page without placing the order.
 
 ### 4. Navigation and session
-
-**Seed:** `tests/seed.spec.ts`
 
 #### 4.1. Menu logout ends the authenticated session
 

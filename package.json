@@ -2,7 +2,14 @@
   "name": "playwright_ai_agent",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:auth": "playwright test tests/saucedemo/authentication.spec.ts tests/saucedemo/invalid-credentials.spec.ts tests/saucedemo/locked-out-user.spec.ts",
+    "test:edge-security": "playwright test tests/saucedemo/edge-cases.spec.ts tests/saucedemo/security-cases.spec.ts",
+    "test:list": "playwright test --list",
+    "test:report": "playwright show-report"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
