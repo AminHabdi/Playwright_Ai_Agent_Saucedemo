@@ -15,5 +15,9 @@ test.describe('Navigation and session', () => {
     await page.getByTestId('logout-sidebar-link').click();
     await expect(page.getByRole('form', { name: 'Login' })).toBeVisible();
     await expect(page).not.toHaveURL(/\/(inventory|checkout)/);
+
+    await page.goto('/inventory.html');
+    await expect(page).not.toHaveURL(/\/inventory\.html$/);
+    await expect(page.getByRole('form', { name: 'Login' })).toBeVisible();
   });
 });

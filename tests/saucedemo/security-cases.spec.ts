@@ -13,18 +13,6 @@ test.describe('Security and access-control cases', () => {
     }
   });
 
-  test('Logout invalidates the authenticated page state', async ({ page }) => {
-    await loginAsStandardUser(page);
-    await page.getByRole('button', { name: 'Open Menu' }).click();
-    await page.getByTestId('logout-sidebar-link').click();
-    await expect(page).toHaveURL(/\/$/);
-
-    await page.goBack();
-    await page.goto('/inventory.html');
-    await expect(page).not.toHaveURL(/\/inventory\.html$/);
-    await expect(page.getByTestId('username')).toBeVisible();
-  });
-
   test('Session state is isolated across browser contexts', async ({ browser }) => {
     const contextA = await browser.newContext();
     const contextB = await browser.newContext();
@@ -41,16 +29,6 @@ test.describe('Security and access-control cases', () => {
 
     await contextA.close();
     await contextB.close();
-  });
-
-  test('Locked-out account cannot reach inventory', async ({ page }) => {
-    await page.goto('/');
-    await page.getByTestId('username').fill('locked_out_user');
-    await page.getByTestId('password').fill('secret_sauce');
-    await page.getByTestId('login-button').click();
-
-    await expect(page.getByTestId('error')).toContainText('locked out');
-    await expect(page).not.toHaveURL(/\/inventory\.html$/);
   });
 
   test('Benign script payload in login fields cannot create a dialog', async ({ page }) => {

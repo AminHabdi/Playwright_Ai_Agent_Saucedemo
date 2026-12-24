@@ -11,6 +11,7 @@ test.describe('Authentication', () => {
 
     // Verify the user remains on the login page.
     await expect(page.getByRole('form', { name: 'Login' })).toBeVisible();
+    await expect(page).not.toHaveURL(/\/inventory\.html$/);
 
     // Verify a visible error states that the user has been locked out.
     await expect(loginPage.errorMessage).toContainText('Sorry, this user has been locked out.');
